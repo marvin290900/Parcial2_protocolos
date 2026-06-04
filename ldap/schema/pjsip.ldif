@@ -1,0 +1,7 @@
+dn: cn=pjsip,cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: pjsip
+olcAttributeTypes: {0}( 1.3.6.1.4.1.9999.1.1 NAME 'sipUsername' DESC 'Nombre de usuario de autenticacion SIP' EQUALITY caseExactMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: {1}( 1.3.6.1.4.1.9999.1.2 NAME 'sipPassword' DESC 'Contrasena en texto plano para PJSIP' EQUALITY caseExactMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: {2}( 1.3.6.1.4.1.9999.1.3 NAME 'sipExtension' DESC 'Numero de extension SIP de 4 digitos' EQUALITY caseExactMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcObjectClasses: {0}( 1.3.6.1.4.1.9999.2.1 NAME 'sipAccount' DESC 'Clase de objeto para cuentas SIP nativas' SUP top AUXILIARY MUST ( sipUsername $ sipPassword $ sipExtension ) )

@@ -1,0 +1,33 @@
+services:
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: openldap-server
+    environment:
+      - LDAP_ORGANISATION=FMO-UES
+      - LDAP_DOMAIN=fmo.local
+      - LDAP_ADMIN_PASSWORD=adminpassword
+    ports:
+      - "389:389"
+      - "636:636"
+    volumes:
+      # Inyección automática del esquema nativo al iniciar el contenedor
+      - ./ldap/schema:/container/assets/custom-scripts
+    networks:
+      - red-parcial
+
+  phpldapadmin:
+    image: osixia/phpldapadmin:0.9.0
+    container_name: phpldapadmin-server
+    environment:
+      - PHPLDAPADMIN_LDAP_HOSTS=openldap
+      - PHPLDAPADMIN_HTTPS=false
+    ports:
+      - "8080:80"
+    depends_on:
+      - openldap
+    networks:
+      - red-parcial
+
+networks:
+  red-parcial:
+    driver: bridge
